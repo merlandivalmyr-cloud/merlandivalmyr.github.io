@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sábanas Confort - Tu tienda de descanso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C5F2D',
+                        secondary: '#97BC62',
+                        light: '#F8F9FA',
+                        dark: '#2F3E46'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            }
+            .notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+            }
+            .notification.show {
+                transform: translateX(0);
+            }
+            .preview-img {
+                max-width: 150px;
+                max-height: 120px;
+                object-fit: cover;
+                border-radius: 8px;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-light">
+    <!-- Notificación -->
+    <div id="notification" class="notification bg-green-500 text-white p-4 rounded-lg shadow-lg max-w-xs">
+        <p id="notification-text"></p>
+    </div>
+
+    <!-- Barra de Navegación -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary flex items-center gap-2">
+                <i class="fa fa-bed"></i> Sábanas Confort
+            </a>
+            
+            <!-- Menú escritorio -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#inicio" class="font-medium hover:text-primary">Inicio</a>
+                <a href="#catalogo" class="font-medium hover:text-primary">Catálogo</a>
+                <a href="#nosotros" class="font-medium hover:text-primary">Nosotros</a>
+                <a href="#contacto" class="font-medium hover:text-primary">Contacto</a>
+                <button id="btn-carrito" class="relative text-xl hover:text-primary">
+                    <i class="fa fa-shopping-cart"></i>
+                    <span id="contador-carrito" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+                <button id="btn-admin" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90">
+                    <i class="fa fa-cog mr-1"></i> Admin
+                </button>
+            </div>
+
+            <!-- Botón móvil -->
+            <div class="flex items-center gap-4 md:hidden">
+                <button id="btn-carrito-movil" class="relative text-xl hover:text-primary">
+                    <i class="fa fa-shopping-cart"></i>
+                    <span id="contador-carrito-movil" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+                <button id="menu-btn" class="text-2xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="menu-movil" class="md:hidden hidden bg-white border-t">
+            <div class="flex flex-col space-y-3 px-4 py-3">
+                <a href="#inicio" class="py-2 border-b hover:text-primary">Inicio</a>
+                <a href="#catalogo" class="py-2 border-b hover:text-primary">Catálogo</a>
+                <a href="#nosotros" class="py-2 border-b hover:text-primary">Nosotros</a>
+                <a href="#contacto" class="py-2 border-b hover:text-primary">Contacto</a>
+                <button id="btn-admin-movil" class="bg-primary text-white py-2 rounded-lg mt-2">
+                    <i class="fa fa-cog mr-1"></i> Panel Admin
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Inicio -->
+    <section id="inicio" class="pt-24 pb-16 bg-gradient-to-br from-light to-secondary/20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-dark mb-4">Descansa con la mejor calidad</h1>
+                <p class="text-lg text-gray-600 mb-6">Sábanas suaves, duraderas y diseñadas para brindarte el descanso que mereces.</p>
+                <div class="flex gap-4">
+                    <a href="#catalogo" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary/90">Ver Catálogo</a>
+                    <a href="#contacto" class="border border-primary text-primary px-6 py-3 rounded-lg font-medium hover:bg-primary hover:text-white">Contactar</a>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sábanas elegantes" class="rounded-2xl shadow-xl w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogo" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center mb-12">
+            <h2 class="text-3xl font-bold text-dark mb-2">Nuestro Catálogo</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Encuentra el diseño perfecto para tu habitación</p>
+        </div>
+
+        <div id="productos-container" class="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <p class="col-span-3 text-center text-gray-500 py-10">No hay productos agregados. Ingresa al panel de administración para añadir tus productos.</p>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 text-center mb-12">
+            <h2 class="text-3xl font-bold text-dark mb-2">Nosotros</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Conoce nuestra historia y compromiso</p>
+        </div>
+        <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl card-shadow">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-primary mb-4">Nuestra Historia</h3>
+                    <p class="text-gray-700 mb-4">Somos una empresa dedicada a ofrecer sábanas de alta calidad, combinando confort, durabilidad y diseños únicos.</p>
+                    <p class="text-gray-700 mb-4">Seleccionamos cuidadosamente cada material para garantizar la satisfacción de nuestros clientes.</p>
+                    <h4 class="font-semibold text-dark mt-6 mb-2">Nuestros Valores:</h4>
+                    <ul class="list-disc list-inside text-gray-700 space-y-1">
+                        <li>Calidad garantizada</li>
+                        <li>Atención personalizada</li>
+                        <li>Precios justos</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nuestra tienda" class="rounded-xl shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center mb-10">
+            <h2 class="text-3xl font-bold text-dark mb-2">Contáctanos</h2>
+            <p class="text-gray-600">Estamos para atenderte</p>
+        </div>
+        <div class="max-w-2xl mx-auto bg-gray-50 p-8 rounded-xl card-shadow">
+            <form id="form-contacto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Nombre completo *</label>
+                        <input type="text" id="nombre" class="w-full px-4 py-2 border rounded-lg" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Correo electrónico *</label>
+                        <input type="email" id="correo" class="w-full px-4 py-2 border rounded-lg" required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Asunto *</label>
+                    <input type="text" id="asunto" class="w-full px-4 py-2 border rounded-lg" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Mensaje *</label>
+                    <textarea id="mensaje" rows="5" class="w-full px-4 py-2 border rounded-lg" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90">Enviar mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal Carrito -->
+    <div id="modal-carrito" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 mx-4">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-primary">Tu Carrito</h2>
+                <button id="cerrar-carrito" class="text-gray-500 hover:text-red-500 text-2xl">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div id="contenido-carrito">
+                <p class="text-center text-gray-500 py-8">Tu carrito está vacío</p>
+            </div>
+            <div id="total-carrito" class="mt-6 pt-4 border-t hidden">
+                <div class="flex justify-between items-center text-xl font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="monto-total" class="text-primary">$0 RD$</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Nombre completo *</label>
+                        <input type="text" id="cliente-nombre" class="w-full px-4 py-2 border rounded-lg" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Teléfono *</label>
+                        <input type="tel" id="cliente-telefono" class="w-full px-4 py-2 border rounded-lg" required>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <button id="vaciar-carrito" class="flex-1 bg-red-500 text-white py-2 rounded-lg hover:bg-red-600">Vaciar Carrito</button>
+                    <button id="confirmar-pedido" class="flex-1 bg-primary text-white py-2 rounded-lg hover:bg-primary/90">Confirmar Pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login Admin -->
+    <div id="modal-login" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-md p-8 mx-4">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-primary">Acceso Admin</h2>
+                <button id="cerrar-login" class="text-gray-500 hover:text-red-500 text-2xl">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <form id="form-login">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Usuario</label>
+                    <input type="text" id="usuario" value="admin" class="w-full px-4 py-2 border rounded-lg" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Contraseña</label>
+                    <input type="password" id="clave" value="admin123" class="w-full px-4 py-2 border rounded-lg" required>
+                    <p class="text-xs text-gray-500 mt-1">Usuario: admin | Contraseña: admin123</p>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-medium hover:bg-primary/90">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel Admin -->
+    <div id="modal-admin" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-5xl max-h-[90vh] overflow-y-auto p-6 mx-4">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-primary">Panel de Administración</h2>
+                <button id="cerrar-admin" class="text-gray-500 hover:text-red-500 text-2xl">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6 border-b">
+                <button class="tab-btn bg-primary text-white px-4 py-2 rounded-t-lg" data-tab="productos">Productos</button>
+                <button class="tab-btn bg-gray-200 px-4 py-2 rounded-t-lg hover:bg-gray-300" data-tab="pedidos">Pedidos</button>
+                <button class="tab-btn bg-gray-200 px-4 py-2 rounded-t-lg hover:bg-gray-300" data-tab="mensajes">Mensajes</button>
+            </div>
+
+            <!-- Pestaña Productos -->
+            <div id="tab-productos" class="tab-content">
+                <h3 class="text-xl font-semibold mb-4">Agregar Nuevo Producto</h3>
+                <form id="form-producto" class="bg-gray-50 p-5 rounded-xl mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Nombre *</label>
+                            <input type="text" id="prod-nombre" class="w-full px-4 py-2 border rounded-lg" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Precio (RD$) *</label>
+                            <input type="number" id="prod-precio" min="0" class="w-full px-4 py-2 border rounded-lg" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Material *</label>
+                            <select id="prod-tipo" class="w-full px-4 py-2 border rounded-lg" required>
+                                <option value="">Seleccionar</option>
+                                <option value="algodon">Algodón</option>
+                                <option value="microfibra">Microfibra</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Tamaño *</label>
+                            <select id="prod-tamano" class="w-full px-4 py-2 border rounded-lg" required>
+                                <option value="">Seleccionar</option>
+                                <option value="individual">Individual</option>
+                                <option value="matrimonial">Matrimonial</option>
+                                <option value="queen">Queen</option>
+                                <option value="king">King</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Descripción *</label>
+                        <textarea id="prod-desc" class="w-full px-4 py-2 border rounded-lg" required></textarea>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2">Imagen *</label>
+                        <input type="file" id="prod-imagen" accept="image/*" class="w-full px-4 py-2 border rounded-lg bg-white" required>
+                        <img id="preview-imagen" class="preview-img hidden" alt="Vista previa">
+                    </div>
+                    <button type="submit" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90">Guardar Producto</button>
+                </form>
+                <div id="lista-productos"></div>
+            </div>
+
+            <!-- Pestaña Pedidos -->
+            <div id="tab-pedidos" class="tab-content hidden">
+                <h3 class="text-xl font-semibold mb-4">Pedidos Recibidos</h3>
+                <div id="lista-pedidos"><p class="text-gray-500">No hay pedidos</p></div>
+            </div>
+
+            <!-- Pestaña Mensajes -->
+            <div id="tab-mensajes" class="tab-content hidden">
+                <h3 class="text-xl font-semibold mb-4">Mensajes Recibidos</h3>
+                <div id="lista-mensajes"><p class="text-gray-500">No hay mensajes</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold mb-4">Sábanas Confort</h3>
+            <p class="text-gray-400 mb-4">Tu mejor opción para descansar</p>
+            <p class="text-gray-500 text-sm">&copy; 2026 Sábanas Confort</p>
+        </div>
+    </footer>
+
+    <!-- Scripts CORREGIDOS -->
+    <script>
+        // Datos guardados en el navegador
+        let productos = JSON.parse(localStorage.getItem('productos')) || [];
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        let mensajes = JSON.parse(localStorage.getItem('mensajes')) || [];
+        let pedidos = JSON.parse(localStorage.getItem('pedidos')) || [];
+
+        // ------------------- FUNCIONES GENERALES -------------------
+        function mostrarNotificacion(texto, tipo = 'success') {
+            const notif = document.getElementById('notification');
+            document.getElementById('notification-text').textContent = texto;
+            notif.className = `notification ${tipo === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white p-4 rounded-lg shadow-lg max-w-xs show`;
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // ------------------- BOTONES ADMIN -------------------
+        document.getElementById('btn-admin').addEventListener('click', () => {
+            document.getElementById('modal-login').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('btn-admin-movil').addEventListener('click', () => {
+            document.getElementById('modal-login').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+
+        document.getElementById('cerrar-login').addEventListener('click', () => {
+            document.getElementById('modal-login').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        document.getElementById('form-login').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const usuario = document.getElementById('usuario').value.trim();
+            const clave = document.getElementById('clave').value.trim();
+            
+            if (usuario === 'admin' && clave === 'admin123') {
+                document.getElementById('modal-login').classList.add('hidden');
+                document.getElementById('modal-admin').classList.remove('hidden');
+                cargarDatosAdmin();
+            } else {
+                mostrarNotificacion('Usuario o contraseña incorrectos', 'error');
+            }
+        });
+
+        document.getElementById('cerrar-admin').addEventListener('click', () => {
+            document.getElementById('modal-admin').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        // ------------------- AGREGAR PRODUCTOS -------------------
+        document.getElementById('prod-imagen').addEventListener('change', function(e) {
+            const archivo = e.target.files[0];
+            if (archivo) {
+                const lector = new FileReader();
+                lector.onload = function(event) {
+                    const preview = document.getElementById('preview-imagen');
+                    preview.src = event.target.result;
+                    preview.classList.remove('hidden');
+                };
+                lector.readAsDataURL(archivo);
+            }
+        });
+
+        document.getElementById('form-producto').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const archivo = document.getElementById('prod-imagen').files[0];
+            const lector = new FileReader();
+            
+            lector.onload = function(event) {
+                const nuevoProducto = {
+                    id: Date.now(),
+                    nombre: document.getElementById('prod-nombre').value,
+                    precio: parseFloat(document.getElementById('prod-precio').value),
+                    tipo: document.getElementById('prod-tipo').value,
+                    tamano: document.getElementById('prod-tamano').value,
+                    descripcion: document.getElementById('prod-desc').value,
+                    imagen: event.target.result
+                };
+
+                productos.push(nuevoProducto);
+                localStorage.setItem('productos', JSON.stringify(productos));
+                mostrarNotificacion('✅ Producto agregado correctamente');
+                document.getElementById('form-producto').reset();
+                document.getElementById('preview-imagen').classList.add('hidden');
+                cargarProductos();
+                cargarDatosAdmin();
+            };
+            lector.readAsDataURL(archivo);
+        });
+
+        // ------------------- MOSTRAR PRODUCTOS EN CATÁLOGO -------------------
+        function cargarProductos() {
+            const contenedor = document.getElementById('productos-container');
+            
+            if (productos.length === 0) {
+                contenedor.innerHTML = '<p class="col-span-3 text-center text-gray-500 py-10">No hay productos agregados. Ingresa al panel de administración para añadir tus productos.</p>';
+                return;
+            }
+
+            let html = '';
+            productos.forEach(prod => {
+                html += `
+                    <div class="bg-white rounded-xl overflow-hidden card-shadow">
+                        <img src="${prod.imagen}" alt="${prod.nombre}" class="w-full h-64 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-xl font-semibold mb-2">${prod.nombre}</h3>
+                            <p class="text-gray-600 text-sm mb-3">${prod.descripcion}</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xl font-bold text-primary">$${prod.precio.toLocaleString()} RD$</span>
+                                <button onclick="agregarAlCarrito(${prod.id}, '${prod.nombre.replace(/'/g, "\\'")}', ${prod.precio}, '${prod.imagen}')" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90">
+                                    <i class="fa fa-shopping-cart mr-1"></i> Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            contenedor.innerHTML = html;
+        }
+
+        // ------------------- CARRITO DE COMPRAS -------------------
+        function agregarAlCarrito(id, nombre, precio, imagen) {
+            const existe = carrito.find(item => item.id === id);
+            if (existe) {
+                existe.cantidad += 1;
+            } else {
+                carrito.push({ id, nombre, precio, imagen, cantidad: 1 });
+            }
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            actualizarContadorCarrito();
+            mostrarNotificacion('✅ Producto agregado al carrito');
+        }
+
+        function actualizarContadorCarrito() {
+            const total = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            document.getElementById('contador-carrito').textContent = total;
+            document.getElementById('contador-carrito-movil').textContent = total;
+        }
+
+        document.getElementById('btn-carrito').addEventListener('click', () => {
+            document.getElementById('modal-carrito').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            mostrarCarrito();
+        });
+
+        document.getElementById('btn-carrito-movil').addEventListener('click', () => {
+            document.getElementById('modal-carrito').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            mostrarCarrito();
+        });
+
+        document.getElementById('cerrar-carrito').addEventListener('click', () => {
+            document.getElementById('modal-carrito').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        function mostrarCarrito() {
+            const contenedor = document.getElementById('contenido-carrito');
+            const totalDiv = document.getElementById('total-carrito');
+            
+            if (carrito.length === 0) {
+                contenedor.innerHTML = '<p class="text-center text-gray-500 py-8">Tu carrito está vacío</p>';
+                totalDiv.classList.add('hidden');
+                return;
+            }
+
+            let html = '<div class="space-y-4">';
+            let total = 0;
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                html += `
+                    <div class="flex items-center gap-4 border-b pb-4">
+                        <img src="${item.imagen}" alt="${item.nombre}" class="w-20 h-16 object-cover rounded">
+                        <div class="flex-1">
+                            <h4 class="font-semibold">${item.nombre}</h4>
+                            <p class="text-gray-600">$${item.precio.toLocaleString()} RD$ c/u</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="cambiarCantidad(${item.id}, -1)" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">-</button>
+                            <span>${item.cantidad}</span>
+                            <button onclick="cambiarCantidad(${item.id}, 1)" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">+</button>
+                        </div>
+                        <div class="font-semibold text-primary">$${subtotal.toLocaleString()} RD$</div>
+                        <button onclick="eliminarDelCarrito(${item.id})" class="text-red-500"><i class="fa fa-trash"></i></button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            contenedor.innerHTML = html;
+            document.getElementById('monto-total').textContent = `$${total.toLocaleString()} RD$`;
+            totalDiv.classList.remove('hidden');
+        }
+
+        function cambiarCantidad(id, cambio) {
+            const item = carrito.find(i => i.id === id);
+            if (!item) return;
+            item.cantidad += cambio;
+            if (item.cantidad < 1) eliminarDelCarrito(id);
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            mostrarCarrito();
+            actualizarContadorCarrito();
+        }
+
+        function eliminarDelCarrito(id) {
+            carrito = carrito.filter(i => i.id !== id);
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            mostrarCarrito();
+            actualizarContadorCarrito();
+        }
+
+        document.getElementById('vaciar-carrito').addEventListener('click', () => {
+            if (confirm('¿Vaciar carrito?')) {
+                carrito = [];
+                localStorage.removeItem('carrito');
+                mostrarCarrito();
+                actualizarContadorCarrito();
+                mostrarNotificacion('🧹 Carrito vaciado');
+            }
+        });
+
+        document.getElementById('confirmar-pedido').addEventListener('click', () => {
+            const nombre = document.getElementById('cliente-nombre').value.trim();
+            const telefono = document.getElementById('cliente-telefono').value.trim();
+            if (!nombre || !telefono) {
+                mostrarNotificacion('Completa nombre y teléfono', 'error');
+                return;
+            }
+            pedidos.push({
+                id: Date.now(),
+                cliente: { nombre, telefono },
+                productos: carrito,
+                total: carrito.reduce((s, i) => s + (i.precio * i.cantidad), 0),
+                fecha: new Date().toLocaleString(),
+                estado: 'Pendiente'
+            });
+            localStorage.setItem('pedidos', JSON.stringify(pedidos));
+            carrito = [];
+            localStorage.removeItem('carrito');
+            document.getElementById('modal-carrito').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            actualizarContadorCarrito();
+            mostrarNotificacion('✅ Pedido confirmado');
+        });
+
+        // ------------------- FORMULARIO CONTACTO -------------------
+        document.getElementById('form-contacto').addEventListener('submit', (e) => {
+            e.preventDefault();
+            mensajes.push({
+                id: Date.now(),
+                nombre: document.getElementById('nombre').value,
+                correo: document.getElementById('correo').value,
+                asunto: document.getElementById('asunto').value,
+                mensaje: document.getElementById('mensaje').value,
+                fecha: new Date().toLocaleString()
+            });
+            localStorage.setItem('mensajes', JSON.stringify(mensajes));
+            mostrarNotificacion('✅ Mensaje enviado');
+            e.target.reset();
+        });
+
+        // ------------------- ADMIN - CARGAR DATOS -------------------
+        function cargarDatosAdmin() {
+            // Productos
+            const contenedorProd = document.getElementById('lista-productos');
+            if (productos.length > 0) {
+                let html = '<table class="w-full bg-white rounded-lg"><thead class="bg-gray-100"><tr><th class="p-3 text-left">Imagen</th><th class="p-3 text-left">Nombre</th><th class="p-3 text-left">Precio</th><th class="p-3 text-left">Acciones</th></tr></thead><tbody>';
+                productos.forEach(prod => {
+                    html += `<tr class="border-t"><td class="p-3"><img src="${prod.imagen}" class="w-16 h-12 object-cover rounded"></td><td class="p-3">${prod.nombre}</td><td class="p-3 text-primary">$${prod.precio.toLocaleString()}</td><td class="p-3"><button onclick="eliminarProducto(${prod.id})" class="text-red-500">Eliminar</button></td></tr>`;
+                });
+                html += '</tbody></table>';
+                contenedorProd.innerHTML = html;
+            } else {
+                contenedorProd.innerHTML = '<p class="text-gray-500">No hay productos</p>';
+            }
+
+            // Pedidos
+            const contenedorPedidos = document.getElementById('lista-pedidos');
+            if (pedidos.length > 0) {
+                let html = '<table class="w-full bg-white rounded-lg"><thead class="bg-gray-100"><tr><th class="p-3 text-left">Fecha</th><th class="p-3 text-left">Cliente</th><th class="p-3 text-left">Total</th></tr></thead><tbody>';
+                pedidos.forEach(p => {
+                    html += `<tr class="border-t"><td class="p-3">${p.fecha}</td><td class="p-3">${p.cliente.nombre}</td><td class="p-3 text-primary">$${p.total.toLocaleString()}</td></tr>`;
+                });
+                html += '</tbody></table>';
+                contenedorPedidos.innerHTML = html;
+            }
+
+            // Mensajes
+            const contenedorMensajes = document.getElementById('lista-mensajes');
+            if (mensajes.length > 0) {
+                let html = '<table class="w-full bg-white rounded-lg"><thead class="bg-gray-100"><tr><th class="p-3 text-left">Fecha</th><th class="p-3 text-left">Nombre</th><th class="p-3 text-left">Asunto</th></tr></thead><tbody>';
+                mensajes.forEach(m => {
+                    html += `<tr class="border-t"><td class="p-3">${m.fecha}</td><td class="p-3">${m.nombre}</td><td class="p-3">${m.asunto}</td></tr>`;
+                });
+                html += '</tbody></table>';
+                contenedorMensajes.innerHTML = html;
+            }
+        }
+
+        function eliminarProducto(id) {
+            if (confirm('¿Eliminar producto?')) {
+                productos = productos.filter(p => p.id !== id);
+                localStorage.setItem('productos', JSON.stringify(productos));
+                cargarProductos();
+                cargarDatosAdmin();
+                mostrarNotificacion('Producto eliminado');
+            }
+        }
+
+        // ------------------- PESTAÑAS ADMIN -------------------
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-gray-200');
+                });
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                btn.classList.add('bg-primary', 'text-white');
+                btn.classList.remove('bg-gray-200');
+                document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+            });
+        });
+
+        // ------------------- MENÚ MÓVIL -------------------
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('menu-movil').classList.toggle('hidden');
+        });
+
+        // Inicializar
+        cargarProductos();
+        actualizarContadorCarrito();
+    </script>
+</body>
+</html>
